@@ -1,0 +1,10 @@
+function(add_vdb_test test_name source_file)
+    add_executable(${test_name} ${source_file})
+    target_link_libraries(${test_name} PRIVATE vdb_core vdb_storage vdb_connector vdb_warnings pthread)
+    add_test(NAME ${test_name} COMMAND ${test_name})
+endfunction()
+
+add_vdb_test(test_types test_types.cpp)
+add_vdb_test(test_protocol test_protocol.cpp)
+add_vdb_test(test_hnsw test_hnsw.cpp)
+add_vdb_test(test_storage_engine test_storage_engine.cpp)
